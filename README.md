@@ -3,7 +3,7 @@
 A responsive, studio-grade e-commerce storefront for curated desk hardware (keyboards, architectural lighting, compact audio, and workspace accessories). Built with **React**, **Vite**, **React Router**, and custom **CSS**—no external UI or animation libraries.
 
 > **Portfolio Demo Notice:** MonoDesk is a frontend showcase. Cart and wishlist data persist locally in the browser via `localStorage`, and no real payments or external emails are processed.
-
+- https://monodesk-eta.vercel.app/
 ---
 
 ## Key Features
