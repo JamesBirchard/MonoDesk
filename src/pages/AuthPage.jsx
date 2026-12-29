@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function AuthPage() {
   const { user, signIn, signUp, signOut } = useAuth();
@@ -8,6 +10,12 @@ export default function AuthPage() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const navigate = useNavigate();
+  useEffect(() => {
+  if (user) {
+    navigate('/', { replace: true });
+  }
+}, [user, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,6 +42,7 @@ export default function AuthPage() {
       </div>
     );
   }
+  
 
   return (
     <div style={{ padding: '4rem 2rem', maxWidth: 420, margin: '0 auto' }}>
