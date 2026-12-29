@@ -305,8 +305,8 @@ export const PRODUCTS = [
       { name: 'Ash Gray', hex: '#9A9A94' },
     ],
     images: [
-      './public/images/merinoWoolGray.webp',
-      './public/images/merinoWoolCharcoal.webp',
+      './images/merinoWoolGray.webp',
+      './images/merinoWoolCharcoal.webp',
     ],
     specs: {
       Dimensions: '900 × 400 × 4 mm',
