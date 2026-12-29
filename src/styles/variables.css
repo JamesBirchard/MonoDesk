@@ -59,3 +59,35 @@
   --z-modal: 210;
   --z-toast: 250;
 }
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-user-email {
+  font-size: 0.85rem;
+  color: #666;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-auth-btn {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: transparent;
+  color: #111;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-auth-btn:hover {
+  background: #111;
+  color: #fff;
+}

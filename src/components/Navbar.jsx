@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import './Navbar.css';
 
+import { useAuth } from '../context/AuthContext';
+
 const NAV_LINKS = [
   { label: 'Home', to: '/', end: true },
   { label: 'Shop', to: '/shop' },
@@ -13,7 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
-  
+  const { user, signOut } = useAuth();
   const { cartCount, wishlistCount } = useStore();
 
   // Wishlist count will be wired in Stage 8
@@ -116,7 +118,25 @@ export default function Navbar() {
             />
           </button>
         </div>
+        <div className="nav-auth">
+          {user ? (
+          <>
+            <span className="nav-user-email" title={user.email}>
+              {user.email.split('@')[0]}
+            </span>
+            <button type="button" onClick={signOut} className="nav-auth-btn">
+              Sign Out
+            </button>
+          </>
+           ) : (
+          <Link to="/auth" className="nav-auth-btn">
+            Sign In
+          </Link>
+            )}
+          </div>
       </div>
+
+            
 
       {mobileMenuOpen && (
         <nav className="navbar-mobile-menu" aria-label="Mobile navigation">
@@ -148,9 +168,10 @@ export default function Navbar() {
             >
               Cart ({cartCount})
             </Link>
+            
           </div>
-        </nav>
-      )}
+        </nav>)}
+
     </header>
   );
 }
