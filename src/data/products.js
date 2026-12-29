@@ -401,8 +401,8 @@ export const PRODUCTS = [
       { name: 'Matte Obsidian', hex: '#1E1E20' },
     ],
     images: [
-      '/images/wirelessChargerSteel.webp',
-      '/images/wirelessChargerObsidian.webp',
+      '/images/wireLessChargerSteel.webp',
+      '/images/wireLessChargerObsidian.webp',
     ],
     specs: {
       Diameter: '76 × 14 mm',
