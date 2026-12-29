@@ -7,6 +7,8 @@ import {
   useState,
   useCallback,
 } from 'react';
+import { supabase } from '../lib/supabase';
+import { useAuth } from './AuthContext';
 
 const StoreContext = createContext(null);
 
@@ -98,6 +100,24 @@ export function StoreProvider({ children }) {
   const [wishlist, setWishlist] = useState(loadInitialWishlist);
   const [toast, setToast] = useState({ message: '', visible: false });
   const toastTimerRef = useRef(null);
+  const { user } = useAuth();
+
+  useEffect(() => {
+  if (!user) return; // stay on localStorage if logged out
+
+  const loadWishlist = async () => {
+    const { data, error } = await supabase
+      .from('wishlist_items')
+      .select('product_id')
+      .eq('user_id', user.id);
+
+    if (!error && data) {
+      setWishlist(data.map((row) => row.product_id));
+    }
+  };
+
+  loadWishlist();
+}, [user]);
 
   useEffect(() => {
     try {
@@ -163,26 +183,30 @@ export function StoreProvider({ children }) {
   }, []);
 
   // Wishlist Helpers
-  const toggleWishlist = useCallback(
-    (productId, productName) => {
-      setWishlist((prev) => {
-        const exists = prev.includes(productId);
-        if (exists) {
-          showToast(
-            productName
-              ? `Removed ${productName} from wishlist`
-              : 'Removed from wishlist'
-          );
-          return prev.filter((id) => id !== productId);
-        }
-        showToast(
-          productName ? `Saved ${productName} to wishlist` : 'Saved to wishlist'
-        );
-        return [...prev, productId];
-      });
-    },
-    [showToast]
+  const toggleWishlist = async (productId) => {
+  const exists = wishlist.includes(productId);
+
+  // Update UI immediately
+  setWishlist((prev) =>
+    exists ? prev.filter((id) => id !== productId) : [...prev, productId]
   );
+
+  // Sync with Supabase if logged in
+  if (user) {
+    if (exists) {
+      await supabase
+        .from('wishlist_items')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('product_id', productId);
+    } else {
+      await supabase.from('wishlist_items').insert({
+        user_id: user.id,
+        product_id: productId,
+      });
+    }
+  }
+};
 
   const isWishlisted = useCallback(
     (productId) => wishlist.includes(productId),

@@ -5,13 +5,16 @@ import { StoreProvider } from './context/StoreContext';
 import './styles/variables.css';
 import './index.css';
 import App from './App.jsx';
+import {AuthProvider} from './context/AuthContext.jsx';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <StrictMode>      
     <BrowserRouter>
-      <StoreProvider>
-        <App />
+      <AuthProvider>
+      <StoreProvider>     
+          <App />    
       </StoreProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );
